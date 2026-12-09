@@ -2,13 +2,13 @@
 (() => {
   if (window.__vidboost) return;
   window.__vidboost = true;
-  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false };
+  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.wtf'] };
   const cfg = () => {
     try { return Object.assign({}, DEF, JSON.parse(document.documentElement.getAttribute('data-vidboost') || '{}')); }
     catch { return DEF; }
   };
   const players = new Set();
-  let stalls = 0;
+  let stalls = 0, blockedN = 0;
 
   // ---------- hls.js (what most free-stream embeds use) ----------
   function tuneHlsConfig(c) {
@@ -129,12 +129,139 @@
   new MutationObserver(() => document.querySelectorAll('video').forEach(tuneVideo))
     .observe(document, { childList: true, subtree: true });
 
-  // ---------- popunder guard: ad scripts opening tabs without a real click ----------
+  // ---------- redirect + pop-up shield ----------
+  // Everywhere: no pop-ups without a real click. On "strict" sites (vidbox.wtf by default, plus any
+  // site turned on from the popup) and every embed inside them: no pop-ups/pop-unders at all, no
+  // scripted jumps to other sites, no invisible click-catcher links over the player.
+  const hostOf = u => { try { return new URL(u, location.href).hostname; } catch { return ''; } };
+  const siteOf = h => h.split('.').slice(-2).join('.');
+  const sameSite = u => { const h = hostOf(u); return !!h && siteOf(h) === siteOf(location.hostname); };
+  let strictCache = null;
+  function strict() {
+    const s = cfg();
+    if (!s.enabled || !s.shield) return false;
+    if (strictCache !== null) return strictCache;
+    const hosts = [location.hostname, hostOf(document.referrer)];
+    try { for (const o of location.ancestorOrigins || []) hosts.push(hostOf(o)); } catch {}
+    const list = s.strictSites || [];
+    return (strictCache = hosts.some(h => h && list.some(d => h === d || h.endsWith('.' + d))));
+  }
+  window.addEventListener('message', e => { if (e.source === window && e.data && e.data.__vb === 'cfg') strictCache = null; });
+  function blocked(kind, url) {
+    blockedN++;
+    try { console.info('[VidBoost] blocked ' + kind + ': ' + (url || '(blank)')); } catch {}
+    updateHud();
+  }
+  const fakeWin = () => ({ closed: false, opener: null, close() {}, focus() {}, blur() {}, postMessage() {},
+    location: { href: '', assign() {}, replace() {} },
+    document: { write() {}, writeln() {}, open() {}, close() {}, body: null, documentElement: null } });
+
   const _open = window.open;
-  window.open = function (...a) {
-    if (cfg().enabled && navigator.userActivation && !navigator.userActivation.isActive) return null;
-    return _open.apply(this, a);
+  function vbOpen(url, ...rest) {
+    if (cfg().enabled) {
+      const u = String(url == null ? '' : url);
+      if (strict() && (!u || u.startsWith('about:') || u.startsWith('javascript:') || !sameSite(u))) { blocked('pop-up', u); return fakeWin(); }
+      if (navigator.userActivation && !navigator.userActivation.isActive) { blocked('pop-up', u); return null; }
+    }
+    return _open.call(this, url, ...rest);
+  }
+  window.open = vbOpen;
+  // ad scripts grab a clean window.open from a fresh blank iframe: give them ours instead
+  try {
+    const cw = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'contentWindow', {
+      configurable: true, enumerable: cw.enumerable,
+      get() { const w = cw.get.call(this); try { if (w && w.open !== vbOpen) w.open = vbOpen; } catch {} return w; }
+    });
+  } catch {}
+
+  // scripted clicks on links to other sites (classic pop-under / redirect trick)
+  const _aclick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (strict() && this.href && !sameSite(this.href)) { blocked('scripted link', this.href); return; }
+    return _aclick.call(this);
   };
+  const _dispatch = EventTarget.prototype.dispatchEvent;
+  EventTarget.prototype.dispatchEvent = function (ev) {
+    try {
+      if (ev && ev.type === 'click' && this instanceof Element && strict()) {
+        const a = this.closest('a[href]');
+        if (a && !sameSite(a.href)) { blocked('scripted link', a.href); return false; }
+      }
+    } catch {}
+    return _dispatch.call(this, ev);
+  };
+  const _submit = HTMLFormElement.prototype.submit;
+  HTMLFormElement.prototype.submit = function () {
+    if (strict() && this.action && !sameSite(this.action)) { blocked('scripted form', this.action); return; }
+    return _submit.call(this);
+  };
+
+  // invisible / page-covering links to other sites that sit over the player
+  function overlayLink(t) {
+    const a = t && t.closest && t.closest('a[href]');
+    if (!a || !/^https?:/.test(a.href) || sameSite(a.href)) return null;
+    const r = a.getBoundingClientRect(), cs = getComputedStyle(a);
+    const big = r.width * r.height > innerWidth * innerHeight * 0.3;
+    const clear = +cs.opacity < 0.1 || (!a.innerText.trim() && !a.querySelector('img,video,svg,picture,canvas'));
+    return big || clear ? a : null;
+  }
+  let lastLink = { href: '', t: 0 };
+  const guardClick = e => {
+    if (!e.isTrusted || !strict()) return;
+    const a = overlayLink(e.target);
+    if (a) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (e.type === 'click') { blocked('overlay link', a.href); a.remove(); }
+      return;
+    }
+    const l = e.target && e.target.closest && e.target.closest('a[href]');
+    if (l && e.type === 'click') lastLink = { href: l.href, t: Date.now() };
+  };
+  ['pointerdown', 'mousedown', 'click', 'auxclick'].forEach(t => window.addEventListener(t, guardClick, true));
+
+  // top page: cancel scripted jumps to other sites (the "click anywhere -> ad site" redirect)
+  if (window === window.top && window.navigation) {
+    navigation.addEventListener('navigate', e => {
+      if (!strict() || e.hashChange || e.downloadRequest !== null) return;
+      if (e.navigationType === 'traverse' || e.navigationType === 'reload') return;
+      const url = e.destination.url;
+      if (sameSite(url)) return;
+      if (e.userInitiated && lastLink.href === url && Date.now() - lastLink.t < 3000) return;
+      if (e.cancelable) { e.preventDefault(); blocked('redirect', url); }
+    });
+  }
+
+  // top page: embeds from other sites (the player iframes) get a sandbox without pop-up or
+  // top-navigation rights, so their ad scripts can't send this tab to an ad site on click.
+  const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock ' +
+    'allow-orientation-lock allow-modals allow-downloads';
+  function lockFrame(f) {
+    if (f.__vbLocked || f.hasAttribute('sandbox') || !strict() || !cfg().lockEmbeds) return;
+    const src = f.getAttribute('src') || '';
+    if (!/^(https?:)?\/\//i.test(src) || sameSite(src)) return;
+    f.__vbLocked = true;
+    f.setAttribute('sandbox', SANDBOX);
+    // sandbox only applies from the next load: re-insert the same element so it loads again, locked
+    if (f.isConnected && f.parentNode) { const p = f.parentNode, n = f.nextSibling; f.remove(); p.insertBefore(f, n); }
+  }
+  if (window === window.top) {
+    const _setAttr = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (n, v) {
+      const r = _setAttr.call(this, n, v);
+      if (this instanceof HTMLIFrameElement && String(n).toLowerCase() === 'src') lockFrame(this);
+      return r;
+    };
+    const srcDesc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'src', {
+      configurable: true, enumerable: srcDesc.enumerable, get() { return srcDesc.get.call(this); },
+      set(v) { srcDesc.set.call(this, v); if (!this.__vbLocked) lockFrame(this); }
+    });
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (n.tagName === 'IFRAME') lockFrame(n); else if (n.querySelectorAll) n.querySelectorAll('iframe').forEach(lockFrame);
+    }))).observe(document, { childList: true, subtree: true });
+  }
 
   // ---------- HUD (Alt+B toggles) ----------
   let hud;
@@ -178,7 +305,8 @@
     const caps = [0, 1080, 720, 480, 360].map(c =>
       `<span data-cap="${c}" style="cursor:pointer;padding:0 5px;border-radius:4px;${s.cap === c ? 'background:#89b4fa;color:#11111b' : ''}">${c ? c + 'p' : 'auto'}</span>`).join('');
     hud.innerHTML = `<b style="color:#89b4fa">VidBoost</b> buffer <b style="color:${col}">${fmt(ahead)}</b> · ` +
-      `${v.videoHeight ? v.videoHeight + 'p' : '-'}${loading}${bw ? ' · ' + bw : ''} · stalls ${stalls}<br>${caps}`;
+      `${v.videoHeight ? v.videoHeight + 'p' : '-'}${loading}${bw ? ' · ' + bw : ''} · stalls ${stalls}` +
+      `${blockedN ? ' · blocked ' + blockedN : ''}<br>${caps}`;
   }
   window.addEventListener('message', e => { if (e.source === window && e.data && e.data.__vb === 'cfg') updateHud(); });
   window.addEventListener('keydown', e => {

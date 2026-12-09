@@ -9,7 +9,8 @@ It hooks into the web video players that most sites use (hls.js, Shaka, video.js
 - **Smarter quality.** It starts on auto quality and keeps the buffer short until quality settles, then raises it to your setting. Without that wait, it could fill minutes of video at a blurry quality.
 - **Quality cap.** It limits playback to 1080p / 720p / 480p / 360p to save data or keep a weak connection steady. The cap applies live.
 - **Self-healing.** After a network or media error it retries automatically instead of freezing.
-- **Fewer ads.** It blocks about 30 common ad and popunder networks with `declarativeNetRequest`.
+- **Fewer ads.** It blocks about 65 common ad, popunder and redirect networks with `declarativeNetRequest`.
+- **No pop-ups or redirects.** Everywhere, pages can't open windows without a real click. On strict sites (vidbox.wtf by default; add any site from the popup) it goes further: no pop-ups or pop-unders at all, scripted jumps to other sites are cancelled, invisible click-catcher links over the player are removed, and video embeds from other sites are loaded in a sandbox that can't redirect the tab. The HUD shows how many it blocked.
 - **On-video HUD.** A small overlay shows the buffer ahead, the quality playing and loading, measured Mbps, and the number of stalls. It also has buttons to change the quality cap.
 
 ## Install
@@ -41,6 +42,9 @@ Pull or re-download the files. Then click the **↻ reload** icon on the VidBoos
 | Max quality | Auto, or cap at 1080p / 720p / 480p / 360p | Live |
 | Fast start | Starts at the lowest quality so playback begins instantly, then climbs up | Reload the page |
 | On-video HUD | Shows or hides the overlay | Live |
+| Block pop-ups & redirects | Master switch for the pop-up / redirect shield | Reload the page |
+| Lock video embeds | Sandboxes player iframes on strict sites so they can't redirect the tab. Turn off if a player refuses to play | Reload the page |
+| Strict blocking on this site | Adds or removes the current site from the strict list | Reload the page |
 
 ### Reading the HUD
 

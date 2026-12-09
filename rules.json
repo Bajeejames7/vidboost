@@ -10,12 +10,14 @@
     "doubleclick.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -31,12 +33,14 @@
     "googlesyndication.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -52,12 +56,14 @@
     "googleadservices.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -73,12 +79,14 @@
     "adservice.google.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -94,12 +102,14 @@
     "popads.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -115,12 +125,14 @@
     "popcash.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -136,12 +148,14 @@
     "propellerads.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -157,12 +171,14 @@
     "onclickads.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -178,12 +194,14 @@
     "exoclick.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -199,12 +217,14 @@
     "exosrv.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -220,12 +240,14 @@
     "juicyads.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -241,12 +263,14 @@
     "adcash.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -262,12 +286,14 @@
     "a-ads.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -283,12 +309,14 @@
     "hilltopads.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -304,12 +332,14 @@
     "clickadu.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -325,12 +355,14 @@
     "adsterra.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -346,12 +378,14 @@
     "highperformanceformat.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -367,12 +401,14 @@
     "profitablegatecpm.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -388,12 +424,14 @@
     "trafficjunky.net"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -409,12 +447,14 @@
     "mgid.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -430,12 +470,14 @@
     "taboola.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -451,12 +493,14 @@
     "outbrain.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -472,12 +516,14 @@
     "revcontent.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -493,12 +539,14 @@
     "adnxs.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -514,12 +562,14 @@
     "criteo.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -535,12 +585,14 @@
     "pubmatic.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -556,12 +608,14 @@
     "rubiconproject.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -577,12 +631,14 @@
     "amazon-adsystem.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -598,12 +654,14 @@
     "bidgear.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
     "other"
    ]
   }
@@ -619,12 +677,842 @@
     "histats.com"
    ],
    "resourceTypes": [
+    "main_frame",
     "script",
     "sub_frame",
     "xmlhttprequest",
     "image",
     "ping",
     "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 31,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "monetag.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 32,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "profitablecpmrate.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 33,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "highcpmrevenuegate.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 34,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "effectivegatecpm.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 35,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "effectiveratecpm.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 36,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "highperformancedformats.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 37,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "tsyndicate.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 38,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "realsrv.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 39,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "magsrv.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 40,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "ad-maven.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 41,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "admaven.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 42,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "galaksion.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 43,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "richads.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 44,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "pushhouse.io"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 45,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "evadav.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 46,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "adskeeper.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 47,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "clickaine.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 48,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "acscdn.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 49,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "onclickalgo.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 50,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "onclckmn.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 51,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "onclickperformance.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 52,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "onclickgenius.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 53,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "zeroredirect1.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 54,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "zeroredirect2.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 55,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "popmyads.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 56,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "adspyglass.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 57,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "dtscout.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 58,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "dtscdn.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 59,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "whos.amung.us"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 60,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "pushame.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 61,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "pushnami.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 62,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "notix.io"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 63,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "bngpt.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 64,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "adexchangeclear.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 65,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "trafficstars.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 66,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "adsco.re"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
     "other"
    ]
   }

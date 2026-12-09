@@ -1,5 +1,5 @@
 // Isolated world: syncs settings from chrome.storage into the page (data attribute) and back.
-const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false };
+const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.wtf'] };
 function push(s) {
   if (document.documentElement) document.documentElement.setAttribute('data-vidboost', JSON.stringify(s));
   window.postMessage({ __vb: 'cfg' }, '*');
