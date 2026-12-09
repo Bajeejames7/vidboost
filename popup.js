@@ -1,4 +1,4 @@
-const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.wtf'] };
+const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.*', 'vidrift.*'] };
 const $ = id => document.getElementById(id);
 const label = v => (v >= 60 ? (v / 60) + ' min' : v + ' s');
 chrome.storage.sync.get(DEF, s => {
@@ -24,11 +24,13 @@ chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
   if (!/^[a-z0-9.-]+\.[a-z]+$/i.test(host)) { $('strict').disabled = true; $('site').textContent = 'this page'; return; }
   $('site').textContent = host;
   chrome.storage.sync.get(DEF, s => {
-    const on = d => d === host || host.endsWith('.' + d);
+    const on = d => d.endsWith('.*')
+      ? new RegExp('(^|\\.)' + d.slice(0, -2).replace(/\./g, '\\.') + '\\.[a-z]{2,}$', 'i').test(host)
+      : d === host || host.endsWith('.' + d);
     $('strict').checked = s.strictSites.some(on);
     $('strict').onchange = () => {
       const list = s.strictSites.filter(d => !on(d));
-      if ($('strict').checked) list.push(host);
+      if ($('strict').checked) list.push(host.split('.').slice(-2)[0] + '.*');
       s.strictSites = list;
       chrome.storage.sync.set({ strictSites: list });
     };

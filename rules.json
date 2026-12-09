@@ -1516,5 +1516,189 @@
     "other"
    ]
   }
+ },
+ {
+  "id": 67,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "redirectthisclick.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 68,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "runative-syndicate.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 69,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "t6r-rotator-marketingg.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 70,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "viihzjap.com"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 71,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "qpon"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 72,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "cfd"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 73,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "sbs"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 74,
+  "priority": 1,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "cyou"
+   ],
+   "resourceTypes": [
+    "main_frame",
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "image",
+    "ping",
+    "media",
+    "websocket",
+    "other"
+   ]
+  }
  }
 ]

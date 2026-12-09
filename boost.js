@@ -2,7 +2,7 @@
 (() => {
   if (window.__vidboost) return;
   window.__vidboost = true;
-  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.wtf'] };
+  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.*', 'vidrift.*'] };
   const cfg = () => {
     try { return Object.assign({}, DEF, JSON.parse(document.documentElement.getAttribute('data-vidboost') || '{}')); }
     catch { return DEF; }
@@ -136,6 +136,10 @@
   const hostOf = u => { try { return new URL(u, location.href).hostname; } catch { return ''; } };
   const siteOf = h => h.split('.').slice(-2).join('.');
   const sameSite = u => { const h = hostOf(u); return !!h && siteOf(h) === siteOf(location.hostname); };
+  // 'vidbox.*' matches the site on any domain ending, so mirror domains (vidbox.wtf, vidbox.ac...) are covered
+  const siteMatch = (h, d) => d.endsWith('.*')
+    ? new RegExp('(^|\\.)' + d.slice(0, -2).replace(/\./g, '\\.') + '\\.[a-z]{2,}$', 'i').test(h)
+    : h === d || h.endsWith('.' + d);
   let strictCache = null;
   function strict() {
     const s = cfg();
@@ -144,7 +148,7 @@
     const hosts = [location.hostname, hostOf(document.referrer)];
     try { for (const o of location.ancestorOrigins || []) hosts.push(hostOf(o)); } catch {}
     const list = s.strictSites || [];
-    return (strictCache = hosts.some(h => h && list.some(d => h === d || h.endsWith('.' + d))));
+    return (strictCache = hosts.some(h => h && list.some(d => siteMatch(h, d))));
   }
   window.addEventListener('message', e => { if (e.source === window && e.data && e.data.__vb === 'cfg') strictCache = null; });
   function blocked(kind, url) {

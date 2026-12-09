@@ -11,7 +11,10 @@ const domains = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.c
   'onclickalgo.com', 'onclckmn.com', 'onclickperformance.com', 'onclickgenius.com', 'zeroredirect1.com',
   'zeroredirect2.com', 'popmyads.com', 'adspyglass.com', 'dtscout.com', 'dtscdn.com', 'whos.amung.us',
   'pushame.com', 'pushnami.com', 'notix.io', 'bngpt.com',
-  'adexchangeclear.com', 'trafficstars.com', 'adsco.re'];
+  'adexchangeclear.com', 'trafficstars.com', 'adsco.re', 'redirectthisclick.com', 'runative-syndicate.com',
+  't6r-rotator-marketingg.com', 'viihzjap.com',
+  // throwaway TLDs the redirect chains hop through (whole TLD blocked)
+  'qpon', 'cfd', 'sbs', 'cyou'];
 const rules = [...new Set(domains)].map((d, i) => ({
   id: i + 1, priority: 1, action: { type: 'block' },
   condition: { requestDomains: [d], resourceTypes: ['main_frame', 'script', 'sub_frame', 'xmlhttprequest', 'image', 'ping', 'media', 'websocket', 'other'] }
