@@ -1,4 +1,4 @@
-const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.*', 'vidrift.*'] };
+const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, sandboxEmbeds: false, strictSites: ['vidbox.*', 'vidrift.*'] };
 const $ = id => document.getElementById(id);
 const label = v => (v >= 60 ? (v / 60) + ' min' : v + ' s');
 chrome.storage.sync.get(DEF, s => {
@@ -8,13 +8,13 @@ chrome.storage.sync.get(DEF, s => {
   $('startLow').checked = s.startLow;
   $('hud').checked = s.hud;
   $('shield').checked = s.shield;
-  $('lockEmbeds').checked = s.lockEmbeds;
+  $('sandboxEmbeds').checked = s.sandboxEmbeds;
 });
 const save = () => chrome.storage.sync.set({
   enabled: $('enabled').checked, buffer: +$('buffer').value, cap: +$('cap').value,
-  startLow: $('startLow').checked, hud: $('hud').checked, shield: $('shield').checked, lockEmbeds: $('lockEmbeds').checked
+  startLow: $('startLow').checked, hud: $('hud').checked, shield: $('shield').checked, sandboxEmbeds: $('sandboxEmbeds').checked
 });
-['enabled', 'cap', 'startLow', 'hud', 'shield', 'lockEmbeds'].forEach(id => { $(id).onchange = save; });
+['enabled', 'cap', 'startLow', 'hud', 'shield', 'sandboxEmbeds'].forEach(id => { $(id).onchange = save; });
 $('buffer').oninput = () => { $('bv').textContent = label(+$('buffer').value); save(); };
 
 // strict blocking per site (pop-ups, pop-unders, scripted redirects, overlay links)

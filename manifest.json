@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "VidBoost",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Bigger buffers, smarter quality, no pop-ups or redirects: smoother streaming on slow internet.",
   "permissions": [
     "storage",
@@ -48,5 +48,19 @@
   "action": {
     "default_popup": "popup.html",
     "default_title": "VidBoost"
-  }
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
 }

@@ -2,7 +2,7 @@
 (() => {
   if (window.__vidboost) return;
   window.__vidboost = true;
-  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, lockEmbeds: true, strictSites: ['vidbox.*', 'vidrift.*'] };
+  const DEF = { enabled: true, buffer: 180, cap: 0, hud: true, startLow: false, shield: true, sandboxEmbeds: false, strictSites: ['vidbox.*', 'vidrift.*'] };
   const cfg = () => {
     try { return Object.assign({}, DEF, JSON.parse(document.documentElement.getAttribute('data-vidboost') || '{}')); }
     catch { return DEF; }
@@ -236,12 +236,22 @@
     });
   }
 
+  // embed frames: tell the background our host, so tab-level jumps we (or ads inside us) start are blocked
+  if (window !== window.top && strict()) {
+    let topHost = '';
+    try { const ao = location.ancestorOrigins; topHost = hostOf(ao[ao.length - 1]); } catch {}
+    if (!topHost) topHost = hostOf(document.referrer);
+    if (location.hostname && (!topHost || siteOf(topHost) !== siteOf(location.hostname))) {
+      window.postMessage({ __vb: 'embed', host: location.hostname }, '*');
+    }
+  }
+
   // top page: embeds from other sites (the player iframes) get a sandbox without pop-up or
   // top-navigation rights, so their ad scripts can't send this tab to an ad site on click.
   const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation allow-pointer-lock ' +
     'allow-orientation-lock allow-modals allow-downloads';
   function lockFrame(f) {
-    if (f.__vbLocked || f.hasAttribute('sandbox') || !strict() || !cfg().lockEmbeds) return;
+    if (f.__vbLocked || f.hasAttribute('sandbox') || !strict() || !cfg().sandboxEmbeds) return;
     const src = f.getAttribute('src') || '';
     if (!/^(https?:)?\/\//i.test(src) || sameSite(src)) return;
     f.__vbLocked = true;
