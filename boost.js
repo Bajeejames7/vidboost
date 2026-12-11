@@ -130,8 +130,11 @@
       if (levels.length < 2 || p.__vbCap === want + ':' + levels.length) return;
       p.__vbCap = want + ':' + levels.length;
       const h = l => l.height || parseInt(l.label) || 0;
+      // JW can't cap auto mode, only pin one quality. Pin only when the cap is below the best quality;
+      // otherwise (e.g. 1080p cap on a 1080p stream) stay on Auto so it can drop on a slow line.
       let idx = 0;
-      if (want) levels.forEach((l, i) => { if (h(l) && h(l) <= want && (!idx || h(l) > h(levels[idx]))) idx = i; });
+      const top = Math.max(...levels.map(h));
+      if (want && want < top) levels.forEach((l, i) => { if (h(l) && h(l) <= want && (!idx || h(l) > h(levels[idx]))) idx = i; });
       if (p.getCurrentQuality() !== idx) p.setCurrentQuality(idx);
     } catch {}
   }
