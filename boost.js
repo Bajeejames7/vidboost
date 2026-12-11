@@ -86,6 +86,56 @@
     Object.defineProperty(window, 'Hls', { configurable: true, get: () => _Hls, set: v => { _Hls = wrapHls(v); } });
   } catch {}
 
+  // ---------- JW Player (123movies-style embeds) ----------
+  // JW bundles its own hls.js (no window.Hls) and caps the buffer at 25 s (maxMaxBufferLength: 25).
+  // Its setup() takes hlsjsConfig and passes it to hls.js, so we add ours there.
+  function jwHlsConfig() {
+    const s = cfg();
+    const buf = Math.min(s.buffer, 120);   // fixed for the whole video here, so not the full 180 s (quality must settle first)
+    return {
+      maxBufferLength: buf, maxMaxBufferLength: Math.max(600, s.buffer), maxBufferSize: 300 * 1000 * 1000,
+      abrBandWidthFactor: 0.8, abrBandWidthUpFactor: 0.55, abrEwmaSlowVoD: 12, abrEwmaFastVoD: 4,
+      startFragPrefetch: true, fragLoadingMaxRetryTimeout: 8000, manifestLoadingMaxRetry: 6, levelLoadingMaxRetry: 6,
+      nudgeMaxRetry: 10, maxBufferHole: 0.5, highBufferWatchdogPeriod: 2,
+    };
+  }
+  function wrapJw(jw) {
+    if (!jw || jw.__vb || typeof jw !== 'function') return jw;
+    const patch = p => {
+      if (!p || typeof p.setup !== 'function' || p.__vb) return;
+      const setup = p.setup;
+      p.setup = function (c) {
+        if (c && typeof c === 'object' && cfg().enabled) {
+          c = Object.assign({}, c, { hlsjsConfig: Object.assign({}, c.hlsjsConfig, jwHlsConfig()) });
+        }
+        const r = setup.call(this, c);
+        players.add({ type: 'jw', p: this });
+        return r;
+      };
+      p.__vb = true;
+    };
+    // Proxy, not a copy: jwplayer.key = ... and friends must land on the real function.
+    return new Proxy(jw, {
+      apply(t, self, args) { const p = Reflect.apply(t, self, args); patch(p); return p; },
+      get(t, k, r) { return k === '__vb' ? true : Reflect.get(t, k, r); },
+    });
+  }
+  let _jw;
+  try { Object.defineProperty(window, 'jwplayer', { configurable: true, get: () => _jw, set: v => { _jw = wrapJw(v); } }); } catch {}
+  // Quality cap through JW's own menu (index 0 is "Auto"). Only touches it when the cap setting changes.
+  function applyJwCap(p) {
+    try {
+      const s = cfg(), want = s.enabled ? s.cap : 0;
+      const levels = p.getQualityLevels() || [];
+      if (levels.length < 2 || p.__vbCap === want + ':' + levels.length) return;
+      p.__vbCap = want + ':' + levels.length;
+      const h = l => l.height || parseInt(l.label) || 0;
+      let idx = 0;
+      if (want) levels.forEach((l, i) => { if (h(l) && h(l) <= want && (!idx || h(l) > h(levels[idx]))) idx = i; });
+      if (p.getCurrentQuality() !== idx) p.setCurrentQuality(idx);
+    } catch {}
+  }
+
   // ---------- Video.js (VHS) ----------
   let _vjs;
   function tuneVjs(v) {
@@ -309,6 +359,17 @@
     }
     let bw = '', loading = '';
     players.forEach(({ type, p }) => {
+      if (type === 'jw') {
+        applyJwCap(p);
+        try {
+          const e = p.getConfig().bandwidthEstimate;
+          if (e) bw = (e / 1e6).toFixed(1) + ' Mbps';
+          const vq = p.getVisualQuality && p.getVisualQuality();
+          const lh = vq && vq.level && (vq.level.height || parseInt(vq.level.label));
+          if (lh && lh !== v.videoHeight) loading = ' → ' + lh + 'p';
+        } catch {}
+        return;
+      }
       if (type !== 'hls') return;
       applyCap(p);
       if (p.bandwidthEstimate) bw = (p.bandwidthEstimate / 1e6).toFixed(1) + ' Mbps';
